@@ -1,0 +1,594 @@
+/* =========================================
+   CSS VARIABLES & RESET
+========================================= */
+:root {
+  --parchment:       #f5ead5;
+  --parchment-dark:  #e8d5b0;
+  --parchment-deep:  #d4b896;
+  --ink:             #2c1a0e;
+  --ink-light:       #5c3d2a;
+  --crimson:         #8b1a1a;
+  --crimson-deep:    #5c0f0f;
+  --crimson-light:   #b53030;
+  --gold:            #c8a87a;
+  --gold-light:      #e0c89a;
+  --shadow-warm:     rgba(44, 26, 14, 0.35);
+  --shadow-deep:     rgba(10, 5, 2, 0.6);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #1a0f08;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--ink);
+  position: relative;
+}
+
+/* =========================================
+   PARTICLES
+========================================= */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: floatParticle var(--dur) var(--delay) infinite ease-in-out;
+}
+
+@keyframes floatParticle {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+  20%  { opacity: 0.6; }
+  80%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-120px) scale(1.5); }
+}
+
+/* =========================================
+   SCENES
+========================================= */
+.scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scene.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96);
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(90, 40, 15, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(60, 20, 10, 0.4) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, #2a1408 0%, #110804 100%);
+  z-index: -1;
+}
+
+/* Noise texture overlay */
+.scene-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.letter-bg {
+  background:
+    radial-gradient(ellipse at 40% 35%, rgba(100, 40, 15, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 65% 65%, rgba(50, 15, 8, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, #2a1408 0%, #110804 100%);
+}
+
+/* =========================================
+   ENVELOPE SCENE
+========================================= */
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  z-index: 2;
+}
+
+.recipient-label {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  color: var(--gold-light);
+  text-shadow: 0 0 30px rgba(200, 168, 122, 0.4);
+  letter-spacing: 0.02em;
+  animation: fadeInDown 1.2s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   ENVELOPE
+========================================= */
+.envelope {
+  position: relative;
+  width: clamp(280px, 55vw, 500px);
+  height: clamp(200px, 38vw, 360px);
+  cursor: pointer;
+  filter: drop-shadow(0 20px 60px rgba(0,0,0,0.7));
+  animation: fadeInUp 1.2s 0.3s ease forwards;
+  opacity: 0;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Envelope body pieces */
+.env-back,
+.env-left,
+.env-right,
+.env-bottom,
+.env-flap {
+  position: absolute;
+  background: var(--parchment-dark);
+}
+
+/* Main back (full rectangle) */
+.env-back {
+  inset: 0;
+  border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dark) 40%, var(--parchment-deep) 100%);
+  box-shadow:
+    inset 0 0 60px rgba(160, 100, 50, 0.2),
+    0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* Aged stain effect */
+.env-back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(120, 70, 20, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(100, 60, 10, 0.1) 0%, transparent 40%);
+}
+
+/* Envelope fold lines */
+.env-back::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom right,
+    transparent 49.5%,
+    rgba(160, 110, 60, 0.25) 49.5%,
+    rgba(160, 110, 60, 0.25) 50.5%,
+    transparent 50.5%
+  ),
+  linear-gradient(
+    to bottom left,
+    transparent 49.5%,
+    rgba(160, 110, 60, 0.25) 49.5%,
+    rgba(160, 110, 60, 0.25) 50.5%,
+    transparent 50.5%
+  );
+}
+
+/* Triangle flaps using clip-path */
+.env-left {
+  top: 0; left: 0; right: 0; bottom: 0;
+  clip-path: polygon(0% 0%, 50% 55%, 0% 100%);
+  background: linear-gradient(135deg, var(--parchment-deep), var(--parchment-dark));
+  opacity: 0.9;
+}
+
+.env-right {
+  top: 0; left: 0; right: 0; bottom: 0;
+  clip-path: polygon(100% 0%, 50% 55%, 100% 100%);
+  background: linear-gradient(225deg, var(--parchment-deep), var(--parchment-dark));
+  opacity: 0.85;
+}
+
+.env-bottom {
+  top: 0; left: 0; right: 0; bottom: 0;
+  clip-path: polygon(0% 100%, 50% 50%, 100% 100%);
+  background: linear-gradient(0deg, var(--parchment-deep), var(--parchment));
+  opacity: 0.9;
+}
+
+/* TOP FLAP */
+.env-flap {
+  top: 0; left: 0; right: 0; bottom: 0;
+  clip-path: polygon(0% 0%, 50% 56%, 100% 0%);
+  background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  transform-origin: top center;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(-160deg);
+}
+
+/* =========================================
+   WAX SEAL
+========================================= */
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -30%);
+  width: 70px;
+  height: 70px;
+  z-index: 20;
+  cursor: pointer;
+}
+
+.seal-inner {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--crimson-light), var(--crimson), var(--crimson-deep));
+  box-shadow:
+    0 4px 15px rgba(139, 26, 26, 0.6),
+    inset 0 2px 4px rgba(255,255,255,0.15),
+    inset 0 -3px 6px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.seal-inner::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 168, 122, 0.4);
+}
+
+.seal-inner svg {
+  width: 55px;
+  height: 55px;
+}
+
+.wax-seal:hover .seal-inner {
+  transform: scale(1.08);
+  box-shadow:
+    0 6px 25px rgba(139, 26, 26, 0.8),
+    0 0 40px rgba(180, 50, 50, 0.3),
+    inset 0 2px 4px rgba(255,255,255,0.2),
+    inset 0 -3px 6px rgba(0,0,0,0.3);
+}
+
+/* Ripple on hover */
+.seal-ripple {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  border: 2px solid rgba(180, 50, 50, 0.5);
+  animation: sealPulse 2s infinite ease-out;
+  pointer-events: none;
+}
+
+@keyframes sealPulse {
+  0%   { transform: translate(-50%,-50%) scale(1); opacity: 0.7; }
+  100% { transform: translate(-50%,-50%) scale(2); opacity: 0; }
+}
+
+/* Twine string effect */
+.env-back::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 10%;
+  width: 80%; height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    rgba(100, 65, 30, 0.5) 1px,
+    rgba(130, 85, 40, 0.6) 2px,
+    rgba(100, 65, 30, 0.5) 3px,
+    transparent 4px
+  );
+  transform: translateY(-50%) rotate(-1deg);
+  pointer-events: none;
+}
+
+/* =========================================
+   LETTER PEEK
+========================================= */
+.letter-peek {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: 85%;
+  background: linear-gradient(170deg, var(--parchment) 0%, #f0e2c4 100%);
+  padding: 10px 14px;
+  border-radius: 2px;
+  text-align: center;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  opacity: 0;
+  z-index: 5;
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.3);
+  transition: opacity 0.5s 0.6s ease, transform 0.8s 0.4s ease;
+  letter-spacing: 0.02em;
+}
+
+.envelope.open .letter-peek {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px);
+}
+
+/* =========================================
+   HINT TEXT
+========================================= */
+.hint-text {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--gold);
+  opacity: 0.65;
+  letter-spacing: 0.08em;
+  animation: fadeInUp 1.2s 0.6s ease forwards, breathe 3s 2s infinite ease-in-out;
+  opacity: 0;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.9; }
+}
+
+/* =========================================
+   LETTER SCENE
+========================================= */
+#letterScene {
+  overflow-y: auto;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+.letter-scroll {
+  position: relative;
+  width: clamp(300px, 85vw, 680px);
+  margin: auto;
+  padding: 50px 55px 60px;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(245, 234, 213, 1) 0%, rgba(232, 213, 176, 0.98) 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px rgba(160, 110, 60, 0.3),
+    0 5px 30px rgba(0,0,0,0.5),
+    0 20px 80px rgba(0,0,0,0.4),
+    inset 0 0 80px rgba(160, 100, 40, 0.1);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: scrollReveal 1s 0.3s ease forwards;
+}
+
+@keyframes scrollReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Aged paper texture */
+.letter-scroll::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Edge darkening */
+.letter-scroll::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 5% 5%, rgba(90, 55, 20, 0.12) 0%, transparent 40%),
+    radial-gradient(ellipse at 95% 95%, rgba(90, 55, 20, 0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 10%, rgba(70, 40, 10, 0.08) 0%, transparent 30%);
+  pointer-events: none;
+}
+
+/* =========================================
+   ORNAMENTS
+========================================= */
+.scroll-top-ornament,
+.scroll-bottom-ornament {
+  width: 100%;
+  margin-bottom: 24px;
+  opacity: 0.7;
+}
+
+.scroll-bottom-ornament {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+/* =========================================
+   LETTER TYPOGRAPHY
+========================================= */
+.letter-salutation {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  color: var(--ink);
+  margin-bottom: 22px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(120, 75, 35, 0.25);
+}
+
+.letter-body {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.92rem, 2.2vw, 1.06rem);
+  line-height: 1.95;
+  color: var(--ink);
+  margin-bottom: 18px;
+  text-indent: 1.5em;
+  text-align: justify;
+  position: relative;
+}
+
+.letter-body em {
+  font-style: italic;
+  color: var(--crimson-deep);
+}
+
+.letter-body.final-line {
+  margin-bottom: 0;
+  border-top: 1px solid rgba(120, 75, 35, 0.2);
+  padding-top: 14px;
+  text-indent: 0;
+  text-align: center;
+  font-size: clamp(0.95rem, 2.3vw, 1.1rem);
+}
+
+.sign-off {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--ink);
+  text-align: right;
+  margin-top: 20px;
+  opacity: 0.85;
+}
+
+/* =========================================
+   BOTTOM SEAL
+========================================= */
+.bottom-seal {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.mini-seal {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 3px 8px rgba(139,26,26,0.5));
+}
+
+/* =========================================
+   LETTER ANIMATION — stagger paragraphs
+========================================= */
+.letter-salutation,
+.letter-body,
+.sign-off,
+.scroll-top-ornament,
+.scroll-bottom-ornament,
+.bottom-seal {
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.scroll-top-ornament    { animation-delay: 0.6s; }
+.letter-salutation      { animation-delay: 0.85s; }
+.letter-body:nth-child(1) { animation-delay: 1.05s; }
+.letter-body:nth-child(2) { animation-delay: 1.2s; }
+.letter-body:nth-child(3) { animation-delay: 1.35s; }
+.letter-body:nth-child(4) { animation-delay: 1.5s; }
+.letter-body:nth-child(5) { animation-delay: 1.65s; }
+.letter-body:nth-child(6) { animation-delay: 1.8s; }
+.scroll-bottom-ornament { animation-delay: 1.95s; }
+.sign-off               { animation-delay: 2.1s; }
+.bottom-seal            { animation-delay: 2.3s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 480px) {
+  .letter-scroll {
+    padding: 35px 28px 45px;
+  }
+
+  .envelope {
+    width: 88vw;
+    height: 58vw;
+  }
+
+  .wax-seal {
+    width: 56px;
+    height: 56px;
+  }
+
+  .seal-inner {
+    width: 56px;
+    height: 56px;
+  }
+
+  .seal-inner svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .seal-ripple {
+    width: 56px; height: 56px;
+  }
+}
+
+/* =========================================
+   SCROLLBAR STYLING
+========================================= */
+#letterScene::-webkit-scrollbar {
+  width: 5px;
+}
+
+#letterScene::-webkit-scrollbar-track {
+  background: #1a0f08;
+}
+
+#letterScene::-webkit-scrollbar-thumb {
+  background: var(--crimson-deep);
+  border-radius: 3px;
+}

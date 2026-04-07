@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Diaa 🌹</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ENVELOPE SCENE -->
+  <div class="scene" id="envelopeScene">
+    <div class="scene-bg"></div>
+
+    <div class="envelope-wrapper">
+      <p class="recipient-label">For Diaa</p>
+
+      <div class="envelope" id="envelope">
+        <!-- Back flap (behind) -->
+        <div class="env-back"></div>
+
+        <!-- Side flaps -->
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+
+        <!-- Bottom body -->
+        <div class="env-bottom"></div>
+
+        <!-- Top flap (animates open) -->
+        <div class="env-flap" id="envFlap"></div>
+
+        <!-- Wax seal -->
+        <div class="wax-seal" id="waxSeal" title="Tap to open">
+          <div class="seal-inner">
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="36" fill="none" stroke="#c8a87a" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="28" fill="#c8a87a">✦</text>
+            </svg>
+          </div>
+          <div class="seal-ripple"></div>
+        </div>
+
+        <!-- Letter peeking out when open -->
+        <div class="letter-peek" id="letterPeek">
+          <span>Only open this when you're alone 🌹</span>
+        </div>
+      </div>
+
+      <p class="hint-text" id="hintText">— tap the seal to open —</p>
+    </div>
+  </div>
+
+  <!-- LETTER SCENE -->
+  <div class="scene hidden" id="letterScene">
+    <div class="scene-bg letter-bg"></div>
+
+    <div class="letter-scroll" id="letterScroll">
+      <div class="scroll-top-ornament">
+        <svg viewBox="0 0 300 30" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="15" x2="110" y2="15" stroke="#9b6b4b" stroke-width="0.8" opacity="0.6"/>
+          <path d="M115,15 Q130,5 145,15 Q160,25 175,15 Q190,5 205,15" fill="none" stroke="#9b6b4b" stroke-width="1" opacity="0.8"/>
+          <line x1="210" y1="15" x2="300" y2="15" stroke="#9b6b4b" stroke-width="0.8" opacity="0.6"/>
+          <circle cx="150" cy="15" r="3" fill="#9b6b4b" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="letter-content">
+        <p class="letter-salutation">Dear Diaa,</p>
+
+        <p class="letter-body">
+          You're the first one who came into my mind after getting my first Collab's payment. And it just felt right that something from my <em>"first"</em> should go to the person who means the most to me.
+        </p>
+
+        <p class="letter-body">
+          There's this small thing you do that I keep thinking about — you always give me the first bite of whatever you're eating. You do it so naturally, like it's nothing... but to me, it's everything. It's your way of loving me without even saying it.
+        </p>
+
+        <p class="letter-body">
+          And the truth is... I don't always do the same. I forget. Not because I don't care, but because I don't always express it the way you do. And I know that. But I really notice the way you care for me in the smallest, quietest ways. The way you put me first without even thinking twice.
+        </p>
+
+        <p class="letter-body">
+          So this watch... it's not just a gift. It's something I really wanted you to have from me, from this moment in my life. Something that stays with you, like you stay with me even in the bad days.
+        </p>
+
+        <p class="letter-body">
+          I might not always remember to give you the first bite... but I promise you that I'll keep trying to love you better, the way you deserve.
+        </p>
+
+        <p class="letter-body final-line">
+          And if you ever doubt it, just remember... <em>you were my first choice when it truly mattered.</em>
+        </p>
+      </div>
+
+      <div class="scroll-bottom-ornament">
+        <svg viewBox="0 0 300 40" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60,20 Q90,5 120,20 Q150,35 180,20 Q210,5 240,20" fill="none" stroke="#9b6b4b" stroke-width="1" opacity="0.5"/>
+          <circle cx="150" cy="20" r="4" fill="#9b6b4b" opacity="0.4"/>
+          <circle cx="100" cy="20" r="2" fill="#9b6b4b" opacity="0.3"/>
+          <circle cx="200" cy="20" r="2" fill="#9b6b4b" opacity="0.3"/>
+        </svg>
+      </div>
+
+      <p class="sign-off">— Yours, always</p>
+
+      <div class="bottom-seal">
+        <div class="mini-seal">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="25" cy="25" r="22" fill="#8b1a1a" opacity="0.9"/>
+            <circle cx="25" cy="25" r="18" fill="none" stroke="#c8a87a" stroke-width="0.8" opacity="0.7"/>
+            <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="16" fill="#c8a87a">✦</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
